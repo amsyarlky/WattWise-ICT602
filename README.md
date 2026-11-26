@@ -48,7 +48,7 @@ Calculations use integer thousandths of an RM (mills) and `BigDecimal`. The exac
 | kWh | Rebate | Exact total (RM) | Displayed final (RM) |
 | --- | --- | --- | --- |
 | 1 | 0% | 0.218 | 0.22 |
-| 115 | 0% | 25.070 | 25.07 |
+| 115 | 0% | 25.070 | 25.07 
 | 150 | 5% | 32.700 | 31.07 |
 | 250 | 0% | 60.300 | 60.30 |
 | 467 | 5% | 163.172 | 155.01 |
