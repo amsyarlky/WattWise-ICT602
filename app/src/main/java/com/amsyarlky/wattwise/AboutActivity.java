@@ -27,7 +27,7 @@ public class AboutActivity extends BaseActivity {
         picture.setContentDescription("Student profile photo");
         LinearLayout.LayoutParams photoParams=new LinearLayout.LayoutParams(Ui.dp(this,112),Ui.dp(this,112)); photoParams.gravity=Gravity.CENTER_HORIZONTAL;
         student.addView(picture,photoParams); Ui.space(student,12);
-        photoHint=Ui.text(this,"Add your student photo before recording.",12,Ui.MUTED,false); photoHint.setGravity(Gravity.CENTER); student.addView(photoHint);
+        photoHint=Ui.text(this,"Student photo",12,Ui.MUTED,false); photoHint.setGravity(Gravity.CENTER); student.addView(photoHint);
         Button choosePhoto=Ui.button(this,"Choose my photo",false); student.addView(choosePhoto);
         choosePhoto.setOnClickListener(v-> {
             Intent picker=new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE);
