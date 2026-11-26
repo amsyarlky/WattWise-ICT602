@@ -43,7 +43,7 @@ The project pins Android Gradle Plugin 8.10.1 and Gradle 8.11.1. These versions 
 
 There are errors in the brief. 150 x 0.218 = RM32.700 not RM32. With a 5% rebate, the correct price for 150kWh is RM31.07. The incorrect figure of RM30.40 given in the sample is based on this wrong number. The pricing has been applied correctly within the defined range (maximum 1000kWh).
 
-All the math runs on integer thousandths of a ringgit (mills) plus `BigDecimal`, so the running total stays exact and the rebate comes off that exact amount. Only the final cost gets rounded, HALF_UP to two decimals. The database keeps `total_mills` and `final_cents` as whole numbers, and the UI shows the unrounded total in the breakdown alongside the two-decimal currency figures — no floating-point drift, no rounding too early.
+Money calculations are based on integer-thousandths of a ringgit (mills) and BigDecimal so that there is precise calculation of the amounts and the rebate is applied to that. The final price is then rounded to two decimal places using HALF_UP rounding. Both total_mills and final_cents are stored as integers within the database. The UI displays the total before rounding, as well as the 2 decimal place monetary values.
 
 | kWh | Rebate | Exact total (RM) | Displayed final (RM) |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ All the math runs on integer thousandths of a ringgit (mills) plus `BigDecimal`,
 | 551 | 5% | 206.516 | 196.19 |
 | 1000 | 5% | 450.200 | 427.69 |
 
-One record per month, since the brief gives a month but no year. Saving a second estimate for the same month asks before replacing the old one, and editing a bill into a month that is already taken is blocked so nothing gets lost. Calculate only previews the number — **Save this bill** is what commits it — and touching any input hides the old result until it is recalculated.
+One entry per month is required even though there is no given year. When wanting to update an existing month's entry, a prompt is presented. Altering a bill to a month which already has an entry is not allowed so there is no data loss. Only a pre-calculation is shown. It is only when 'Save this bill' is clicked that the bill is then saved. Interacting with any of the data results in the previous calculation being temporarily hidden until a new one is performed.
 
 ## Source map
 
