@@ -100,10 +100,6 @@ keyPassword=YOUR_OWN_PASSWORD
 
 Then run `gradlew.bat assembleRelease`. Without this file, the release build is intentionally unsigned. Never upload this properties file or the keystore to GitHub. See [Android's signing documentation](https://developer.android.com/studio/publish/app-signing).
 
-## Submission
-
-Follow `SUBMISSION_GUIDE.md` for the demonstration script and final submission checklist. The assignment's submission items are the real app GitHub URL and the real YouTube demonstration URL. Source files alone do not replace those links.
-
 ## References
 
 - The supplied ICT602 individual assignment brief provides the tariff, app requirements and submission requirements. The app implements that assignment tariff rather than presenting it as a current utility-company tariff.
