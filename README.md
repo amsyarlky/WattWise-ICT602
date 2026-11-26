@@ -1,6 +1,6 @@
 # WattWise — ICT602
 
-A native Android application for estimating monthly electricity bills using the tariff in the ICT602 individual assignment. Built in Java with Android Views and an offline SQLite database. No app account or network permission is required.
+Native Android app that calculates an individual's approximate energy bill based on the ICT602 personal assignment tariff. Developed in Java utilising Android Views and a local SQLite database. Neither an account for nor access to a network is needed.
 
 **Student:** ALIF AMSYAR BIN SAHRUL NIZAM  
 **Student ID:** 2024691004  
@@ -13,8 +13,8 @@ A native Android application for estimating monthly electricity bills using the 
 2. In Android Studio, choose **Open** and select the folder containing `settings.gradle`.
 3. Use Android Studio's embedded JDK (17 or 21). Install Android SDK Platform 35 and Build Tools 35.0.0 if prompted. Let Gradle sync finish; the first sync requires internet.
 4. Choose an emulator or USB-connected Android device running Android 6.0 or later, then click **Run**.
-5. Open **About & help → Choose my photo** and select your real student photo. The included silhouette is a temporary avatar, not the student's photograph.
-6. After publishing the project, open **Update website link** and enter the actual app repository URL. Until then the app links to the supplied GitHub profile.
+5. Your student photo is already built into the app and shows on the About page out of the box. Want a different one? Swap it anytime from **About & help → Choose my photo**.
+6. The About page already links straight to this repository. If you ever need a different address, change it from **About & help → Update website link**.
 
 The project pins Android Gradle Plugin 8.10.1 and Gradle 8.11.1. These versions match the installed Android Studio generation and [Android's documented compatibility table](https://developer.android.com/build/releases/agp-8-10-0-release-notes).
 
@@ -41,9 +41,9 @@ The project pins Android Gradle Plugin 8.10.1 and Gradle 8.11.1. These versions 
 
 `Final cost = total charges × (1 − rebate / 100)`.
 
-The brief contains mistakes: `150 × 0.218` is **RM32.700**, not RM32. At 5% rebate the correct 150 kWh final cost is **RM31.07**, rather than the sample's RM30.40, which starts from its incorrect RM32. The final block is described as “next 300” but its explicit 601–1000 range spans 400 units. This implementation follows the stated rates and the explicit range, with a 1000 kWh maximum. The brief's 115 kWh example correctly displays RM25.07; its exact value is RM25.070.
+There are errors in the brief. 150 x 0.218 = RM32.700 not RM32. With a 5% rebate, the correct price for 150kWh is RM31.07. The incorrect figure of RM30.40 given in the sample is based on this wrong number. The pricing has been applied correctly within the defined range (maximum 1000kWh).
 
-Calculations use integer thousandths of an RM (mills) and `BigDecimal`. The exact total is retained, rebate is applied to that exact amount, and the final cost is rounded **HALF_UP** to two decimal places. The database stores `total_mills` and `final_cents`; the UI shows an unrounded total in the breakdown as well as two-decimal currency outputs. This avoids floating-point errors and premature rounding.
+All the math runs on integer thousandths of a ringgit (mills) plus `BigDecimal`, so the running total stays exact and the rebate comes off that exact amount. Only the final cost gets rounded, HALF_UP to two decimals. The database keeps `total_mills` and `final_cents` as whole numbers, and the UI shows the unrounded total in the breakdown alongside the two-decimal currency figures — no floating-point drift, no rounding too early.
 
 | kWh | Rebate | Exact total (RM) | Displayed final (RM) |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Calculations use integer thousandths of an RM (mills) and `BigDecimal`. The exac
 | 551 | 5% | 206.516 | 196.19 |
 | 1000 | 5% | 450.200 | 427.69 |
 
-There is one record per month because the assignment supplies a month but no year. Saving a second estimate for a month offers to replace its existing record. Editing into a different occupied month is blocked to prevent data loss. Calculating previews the result; **Save this bill** commits it. Changing an input hides the old result until recalculation.
+One record per month, since the brief gives a month but no year. Saving a second estimate for the same month asks before replacing the old one, and editing a bill into a month that is already taken is blocked so nothing gets lost. Calculate only previews the number — **Save this bill** is what commits it — and touching any input hides the old result until it is recalculated.
 
 ## Source map
 

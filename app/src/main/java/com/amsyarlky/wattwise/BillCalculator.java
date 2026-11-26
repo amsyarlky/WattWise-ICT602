@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Locale;
 
-/** Assignment tariff, not a claim about current utility-provider pricing. */
+/** The tariff from the assignment brief. Prices here are for the exercise, not real utility rates. */
 public final class BillCalculator {
     private BillCalculator() {}
     public static final String[] MONTHS = {"January", "February", "March", "April", "May", "June",

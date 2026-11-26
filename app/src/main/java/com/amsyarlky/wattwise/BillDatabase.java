@@ -8,7 +8,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Stores every input and both outputs. Money is stored as integers, never floats. */
+/** Keeps every input and both outputs. Money lives here as whole numbers, never floats. */
 public final class BillDatabase extends SQLiteOpenHelper {
     private static final String TABLE = "bills";
     public BillDatabase(Context context) { this(context,"wattwise.db"); }

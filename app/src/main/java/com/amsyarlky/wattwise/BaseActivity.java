@@ -14,7 +14,7 @@ public abstract class BaseActivity extends Activity {
     protected LinearLayout root;
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        // An explicit light mode keeps the demonstration consistent on every device.
+        // Force light mode so the app looks the same on every device during the demo.
         if(android.os.Build.VERSION.SDK_INT>=29)
             getWindow().getDecorView().setForceDarkAllowed(false);
     }
