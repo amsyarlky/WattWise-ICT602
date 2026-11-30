@@ -50,7 +50,7 @@ One thing to note: the example in the brief says 150 kWh costs RM32, but by the 
 
 The app keeps the total exact while calculating and only rounds the final cost to 2 decimal places, so the amounts stay correct.
 
-Money calculations are based on integer-thousandths of a ringgit (mills) and BigDecimal so that there is precise calculation of the amounts and the rebate is applied to that. The final price is then rounded to two decimal places using HALF_UP rounding. Both total_mills and final_cents are stored as integers within the database. The UI displays the total before rounding, as well as the 2 decimal place monetary values.
+Money calculations are based on integer-thousandths of a ringgit (mills) and `BigDecimal` so that there is precise calculation of the amounts and the rebate is applied to that. The final price is then rounded to two decimal places using `HALF_UP` rounding. Both `total_mills` and `final_cents` are stored as integers within the database. The UI displays the total before rounding, as well as the 2 decimal place monetary values.
 
 ## Building
 
