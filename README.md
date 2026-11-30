@@ -1,106 +1,59 @@
-# WattWise — ICT602
+# WattWise
 
-Native Android app that calculates an individual's approximate energy bill based on the ICT602 personal assignment tariff. Developed in Java utilising Android Views and a local SQLite database. Neither an account for nor access to a network is needed.
+<p align="center">
+  <img src="screenshots/calculator.png" width="270" alt="WattWise calculator screen"/>
+  &nbsp;&nbsp;
+  <img src="screenshots/about.png" width="270" alt="WattWise about screen"/>
+</p>
 
-**Student:** ALIF AMSYAR BIN SAHRUL NIZAM  
-**Student ID:** 2024691004  
-**Course:** ICT602 — MOBILE TECHNOLOGY AND DEVELOPMENT  
-**GitHub:** https://github.com/amsyarlky
+WattWise is a simple Android app I built for the ICT602 individual assignment. You pick a month, type in how many electricity units you used (1 to 1000 kWh), and set a rebate from 0% to 5%. It works out the total charges for that month and the final cost after the rebate, and you can save bills on your phone to look at later. Everything runs offline on the device - no account, no internet needed.
 
-## Open and run
+**Student:** ALIF AMSYAR BIN SAHRUL NIZAM
+**Student ID:** 2024691004
+**Course:** ICT602 - MOBILE TECHNOLOGY AND DEVELOPMENT
 
 1. Extract this project into a short path, such as `C:\Projects\WattWise`.
 2. In Android Studio, choose **Open** and select the folder containing `settings.gradle`.
 3. Use Android Studio's embedded JDK (17 or 21). Install Android SDK Platform 35 and Build Tools 35.0.0 if prompted. Let Gradle sync finish; the first sync requires internet.
 4. Choose an emulator or USB-connected Android device running Android 6.0 or later, then click **Run**.
 
-The project pins Android Gradle Plugin 8.10.1 and Gradle 8.11.1. These versions match the installed Android Studio generation and [Android's documented compatibility table](https://developer.android.com/build/releases/agp-8-10-0-release-notes).
+- Month picker (January to December), kWh input and a rebate slider on one screen
+- Shows the total charges and final cost straight away, plus a breakdown of how it worked that out
+- Saves each bill in a local SQLite database on the phone
+- The saved bills screen lists only the month and final cost, the way the assignment asks
+- Tap a saved bill to see everything, edit it or delete it (delete asks first)
+- Rejects invalid input like 0, 1001, decimals or letters
+- About page with my details, the app website link and instructions on using it
 
-## Features and rubric mapping
+## How to open it
 
-| Area | Implementation |
+1. Clone or download this project.
+2. Open Android Studio, then File > Open and pick this folder (the one with `settings.gradle`).
+3. Let Gradle sync finish (first time needs internet), then press Run with an emulator or your phone.
+
+The app targets Android 6.0 (API 23) and up.
+
+## How the cost is worked out
+
+The app uses the tariff from the assignment brief:
+
+| Units | Rate |
 | --- | --- |
-| Input/output | Month spinner; whole-number kWh input, 1–1000; 0–5% rebate SeekBar; total charges and final cost on the calculator screen |
-| Offline database | SQLite stores month, usage, rebate, unrounded total charges and rounded final cost |
-| List view | Actual Android `ListView`, ordered by month; each row shows month and final cost only |
-| Detail/edit/delete | Separate detail Activity shows all five required fields; edit recalculates; delete requires confirmation |
-| Layout | Custom WattWise name, lightning-bolt launcher icon, teal/lime palette and light theme |
-| About | Supplied student information, selectable real photo, copyright, clickable HTTPS website and detailed instructions |
-| Good design | Numeric keyboard, range validation, same-page results, breakdown, empty state, duplicate-month handling and save notices |
+| First 200 kWh | RM0.218 per kWh |
+| Next 100 kWh (201-300) | RM0.334 per kWh |
+| Next 300 kWh (301-600) | RM0.516 per kWh |
+| Remaining up to 1000 kWh (601-1000) | RM0.546 per kWh |
 
-## Calculation decisions
+For example, 467 kWh is 200 x RM0.218 + 100 x RM0.334 + 167 x RM0.516 = RM163.172, and with a 5% rebate the final cost is RM155.01.
 
-| Block | Rate |
-| --- | --- |
-| First 200 kWh | RM0.218/kWh |
-| Next 100 kWh, 201–300 | RM0.334/kWh |
-| Next 300 kWh, 301–600 | RM0.516/kWh |
-| Remaining units, 601–1000 | RM0.546/kWh |
+One thing to note: the example in the brief says 150 kWh costs RM32, but by the rates given it should be 150 x RM0.218 = RM32.70 (RM31.07 after a 5% rebate). The app follows the rates in the tariff table, so that is what it shows.
 
-`Final cost = total charges × (1 − rebate / 100)`.
+The app keeps the total exact while calculating and only rounds the final cost to 2 decimal places, so the amounts stay correct.
 
 Money calculations are based on integer-thousandths of a ringgit (mills) and BigDecimal so that there is precise calculation of the amounts and the rebate is applied to that. The final price is then rounded to two decimal places using HALF_UP rounding. Both total_mills and final_cents are stored as integers within the database. The UI displays the total before rounding, as well as the 2 decimal place monetary values.
 
-| kWh | Rebate | Exact total (RM) | Displayed final (RM) |
-| --- | --- | --- | --- |
-| 1 | 0% | 0.218 | 0.22 |
-| 115 | 0% | 25.070 | 25.07 
-| 150 | 5% | 32.700 | 31.07 |
-| 250 | 0% | 60.300 | 60.30 |
-| 467 | 5% | 163.172 | 155.01 |
-| 551 | 5% | 206.516 | 196.19 |
-| 1000 | 5% | 450.200 | 427.69 |
+## Building
 
-One entry per month is required even though there is no given year. When wanting to update an existing month's entry, a prompt is presented. Altering a bill to a month which already has an entry is not allowed so there is no data loss. Only a pre-calculation is shown. It is only when 'Save this bill' is clicked that the bill is then saved. Interacting with any of the data results in the previous calculation being temporarily hidden until a new one is performed.
+Open the project in Android Studio and press Run. To make the installable APK: Build > Generate Signed App Bundle or APK, and follow the wizard with your own keystore. Never commit your keystore or its passwords to GitHub.
 
-## Source map
-
-- `MainActivity.java`: calculator, validation, rebate control, results, saving and editing.
-- `HistoryActivity.java`: monthly ListView and empty state.
-- `DetailActivity.java`: saved bill details, edit navigation and confirmed deletion.
-- `AboutActivity.java`: student details, photo selection, clickable website and help.
-- `BillCalculator.java`: deterministic tariff and rounding logic, independent of Android.
-- `BillDatabase.java`: SQLite schema, parameterized queries, CRUD and unique-month constraint.
-- `BaseActivity.java`, `Ui.java`: shared navigation, insets, typography and layout helpers.
-- `app/src/test/`: JVM tariff, rounding, validation and all-input monotonicity tests.
-- `app/src/androidTest/`: device SQLite persistence/CRUD and calculator UI smoke checks.
-
-## Build and check
-
-On Windows, from the project directory:
-
-```powershell
-.\gradlew.bat assembleDebug testDebugUnitTest lintDebug assembleDebugAndroidTest
-```
-
-The debug APK is in `app/build/outputs/apk/debug/`. Unit-test and lint reports are under `app/build/reports/`. To run the included device checks, install both debug APKs on a disposable test device, then run:
-
-```powershell
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-adb shell am instrument -w com.amsyarlky.wattwise.test/com.amsyarlky.wattwise.SmokeInstrumentation
-```
-
-## Release signing
-
-In Android Studio select **Build → Generate Signed App Bundle or APK → APK**, then create or select your release keystore, select **release**, and finish the wizard. Keep the keystore and its passwords private; they are needed to update the same installed app.
-
-For command-line signing, create a local, ignored `keystore.properties` file:
-
-```properties
-storeFile=C:/private/wattwise-release.jks
-storePassword=YOUR_OWN_PASSWORD
-keyAlias=wattwise
-keyPassword=YOUR_OWN_PASSWORD
-```
-
-Then run `gradlew.bat assembleRelease`. Without this file, the release build is intentionally unsigned. Never upload this properties file or the keystore to GitHub. See [Android's signing documentation](https://developer.android.com/studio/publish/app-signing).
-
-## References
-
-- The supplied ICT602 individual assignment brief provides the tariff, app requirements and submission requirements. The app implements that assignment tariff rather than presenting it as a current utility-company tariff.
-- [Android SQLite APIs](https://developer.android.com/training/data-storage/sqlite).
-- [Android ListView reference](https://developer.android.com/reference/android/widget/ListView).
-- [Android persistent document access](https://developer.android.com/training/data-storage/shared/documents-files).
-
-Copyright © 2026 ALIF AMSYAR BIN SAHRUL NIZAM. All rights reserved.
+Copyright (c) 2026 ALIF AMSYAR BIN SAHRUL NIZAM. All rights reserved.
