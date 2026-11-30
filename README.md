@@ -39,8 +39,6 @@ The project pins Android Gradle Plugin 8.10.1 and Gradle 8.11.1. These versions 
 
 `Final cost = total charges × (1 − rebate / 100)`.
 
-There are errors in the brief. 150 x 0.218 = RM32.700 not RM32. With a 5% rebate, the correct price for 150kWh is RM31.07. The incorrect figure of RM30.40 given in the sample is based on this wrong number. The pricing has been applied correctly within the defined range (maximum 1000kWh).
-
 Money calculations are based on integer-thousandths of a ringgit (mills) and BigDecimal so that there is precise calculation of the amounts and the rebate is applied to that. The final price is then rounded to two decimal places using HALF_UP rounding. Both total_mills and final_cents are stored as integers within the database. The UI displays the total before rounding, as well as the 2 decimal place monetary values.
 
 | kWh | Rebate | Exact total (RM) | Displayed final (RM) |
