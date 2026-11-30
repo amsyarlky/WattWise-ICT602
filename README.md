@@ -13,8 +13,6 @@ Native Android app that calculates an individual's approximate energy bill based
 2. In Android Studio, choose **Open** and select the folder containing `settings.gradle`.
 3. Use Android Studio's embedded JDK (17 or 21). Install Android SDK Platform 35 and Build Tools 35.0.0 if prompted. Let Gradle sync finish; the first sync requires internet.
 4. Choose an emulator or USB-connected Android device running Android 6.0 or later, then click **Run**.
-5. Your student photo is already built into the app and shows on the About page out of the box. Want a different one? Swap it anytime from **About & help → Choose my photo**.
-6. The About page already links straight to this repository. If you ever need a different address, change it from **About & help → Update website link**.
 
 The project pins Android Gradle Plugin 8.10.1 and Gradle 8.11.1. These versions match the installed Android Studio generation and [Android's documented compatibility table](https://developer.android.com/build/releases/agp-8-10-0-release-notes).
 
